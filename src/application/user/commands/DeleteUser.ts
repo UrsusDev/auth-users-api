@@ -8,7 +8,7 @@
  * 3. elimina el usuario en la base de datos
  */
 
-import { IUserRepository } from '@domain/repositories/UserRepository'
+import { IUserRepository } from '@domain/repositories/IUserRepository'
 import { AppError } from '@shared/AppError'
 
 export class DeleteUser {

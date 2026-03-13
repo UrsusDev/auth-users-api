@@ -9,9 +9,9 @@
  * 4. Crea el usuario en la base de datos
  */
 
-import { User } from '@domain/entities/User'
-import { IUserRepository } from '@domain/repositories/UserRepository'
-import { IPasswordHasher } from '@application/ports/IPasswordHasher'
+import { User } from '@domain/entities/user'
+import { IUserRepository } from '@domain/repositories/IUserRepository'
+import { IPasswordHasher } from '@domain/ports/IPasswordHasher'
 import { AppError } from '@shared/AppError'
 import { IApiError } from '@application/dtos/ResponseDTO'
 import {
@@ -75,10 +75,9 @@ export class CreateUser {
         const user = new User({
             user_name: input.user_name,
             email: input.email,
-            password: hashedPassword,
-            registered_by: userId
+            password: hashedPassword
         })
 
-        return await this.userRepository.create(user)
+        return await this.userRepository.create(user, userId)
     }
 }

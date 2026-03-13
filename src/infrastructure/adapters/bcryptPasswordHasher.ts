@@ -10,7 +10,7 @@
  */
 
 import bcrypt from 'bcryptjs'
-import { IPasswordHasher } from '@application/ports/IPasswordHasher'
+import { IPasswordHasher } from '@domain/ports/IPasswordHasher'
 
 export class BcryptPasswordHasher implements IPasswordHasher {
     /**

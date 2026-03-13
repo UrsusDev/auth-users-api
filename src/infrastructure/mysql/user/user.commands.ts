@@ -2,6 +2,7 @@
  * @file user.commands.ts
  * Comandos SQL de escritura (INSERT, UPDATE, DELETE) para la tabla auth_users.
  */
+import { UserReqDTO } from "@application/dtos/User/UserReqDTO"
 
 /** Inserta un nuevo usuario */
 export const insertUserCommand = `
@@ -15,45 +16,16 @@ export const insertUserCommand = `
  * @param user - Campos a actualizar
  * @returns Query SQL y parámetros
  */
-export const buildUpdateUserCommand = (user: {
-    id: number
-    user_name?: string
-    email?: string
-    password?: string
-    is_active?: boolean
-    updated_by?: number | null
-}): { query: string, params: any[] } => {
-    const fields: string[] = []
-    const params: any[] = []
+export const buildUpdateUserCommand = (user: UserReqDTO, sessionUserId: number) => {
+  const setClause = Object.entries(user)
+    .filter(([key]) => key !== 'id' && key !== 'updated_by')
+    .map(([key, value]) => `${key} = ?`)
+    .join(', ')
 
-    if (user.user_name !== undefined) {
-        fields.push('user_name = ?')
-        params.push(user.user_name)
-    }
-    if (user.email !== undefined) {
-        fields.push('email = ?')
-        params.push(user.email)
-    }
-    if (user.password !== undefined) {
-        fields.push('password = ?')
-        params.push(user.password)
-    }
-    if (user.is_active !== undefined) {
-        fields.push('is_active = ?')
-        params.push(user.is_active)
-    }
-    if (user.updated_by !== undefined) {
-        fields.push('updated_by = ?')
-        params.push(user.updated_by)
-    }
-
-    fields.push('updated_at = NOW()')
-    params.push(user.id)
-
-    return {
-        query: `UPDATE auth_users SET ${fields.join(', ')} WHERE id = ?`,
-        params
-    }
+  return {
+    query: `UPDATE auth_users SET ${setClause}, updated_at = NOW(), updated_by = ? WHERE id = ?`,
+    params: [...Object.values(user), sessionUserId, user.id]
+  }
 }
 
 /** Soft delete: desactiva el usuario en lugar de eliminarlo */

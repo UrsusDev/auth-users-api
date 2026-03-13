@@ -11,9 +11,9 @@
  * 6. Actualiza solo los campos que se enviaron
  */
 
-import { User } from '@domain/entities/User'
-import { IUserRepository } from '@domain/repositories/UserRepository'
-import { IPasswordHasher } from '@application/ports/IPasswordHasher'
+import { User } from '@domain/entities/user'
+import { IUserRepository } from '@domain/repositories/IUserRepository'
+import { IPasswordHasher } from '@domain/ports/IPasswordHasher'
 import { AppError } from '@shared/AppError'
 import { IApiError } from '@application/dtos/ResponseDTO'
 import {
@@ -60,7 +60,7 @@ export class UpdateUser {
      * @throws AppError 422 si los datos enviados son inválidos
      * @throws AppError 409 si el email ya está en uso por otro usuario
      */
-    async execute(input: User, userId: number): Promise<User> {
+    async execute(input: User, sessionUserId: number): Promise<User> {
         // 1. Validar que el ID sea válido
         if (!input.id) throw new AppError('El ID del usuario es requerido', 400)
 
@@ -85,13 +85,11 @@ export class UpdateUser {
         if (input.user_name) user.user_name = input.user_name
         if (input.is_active !== undefined) user.is_active = input.is_active
 
-        user.updated_by = userId
-
         // 6. Hashear nueva contraseña si se envió
         if (input.password) {
             user.password = await this.passwordHasher.hash(input.password)
         }
 
-        return await this.userRepository.update(user)
+        return await this.userRepository.update(user, sessionUserId)
     }
 }

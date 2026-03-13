@@ -7,17 +7,17 @@
 
 import { FastifyRequest, FastifyReply } from 'fastify'
 // commands
-import { CreateUser } from '@application/user/commands/CreateUser'
-import { UpdateUser } from '@application/user/commands/UpdateUser'
-import { DeleteUser } from '@application/user/commands/DeleteUser'
+import { CreateUser } from '@application/User/commands/createUser'
+import { UpdateUser } from '@application/User/commands/updateUser'
+import { DeleteUser } from '@application/User/commands/deleteUser'
 // queries
-import { GetUser } from '@application/user/queries/GetUser'
-import { GetAllUsers } from '@application/user/queries/GetAllUsers'
+import { GetUser } from '@application/User/queries/getUser'
+import { GetAllUsers } from '@application/User/queries/getAllUsers'
 // dtos
 import { ResponseDTO } from '@application/dtos/ResponseDTO'
-import { UserFiltersDTO } from '@application/dtos/UserFiltersDTO'
+import { UserFiltersDTO } from '@application/dtos/User/UserFiltersDTO'
 // entities
-import { User } from '@domain/entities/User'
+import { User } from '@domain/entities/user'
 
 export class UserController {
     constructor(

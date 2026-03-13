@@ -4,7 +4,7 @@
  * Una sesión es válida cuando no ha vencido.
  */
 
-export interface SessionProps {
+export interface ISessionProps {
     id?: number
     user_id: number
     token: string
@@ -19,7 +19,7 @@ export class Session {
     expires_at: Date | null
     user_is_active: boolean
 
-    constructor(props: SessionProps) {
+    constructor(props: ISessionProps) {
         this.id = props.id
         this.user_id = props.user_id
         this.token = props.token

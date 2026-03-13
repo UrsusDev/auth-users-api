@@ -1,5 +1,6 @@
-import { User } from '@domain/entities/User.js'
-import { UserFiltersDTO } from '@application/dtos/UserFiltersDTO'
+import { User } from '@domain/entities/User'
+import { UserFiltersDTO } from '@application/dtos/User/UserFiltersDTO'
+import { UserReqDTO } from '@application/dtos/User/UserReqDTO'
 
 /**
  * @interface IUserRepository
@@ -7,13 +8,7 @@ import { UserFiltersDTO } from '@application/dtos/UserFiltersDTO'
  * Cualquier implementación (MySQL, MongoDB, InMemory) debe cumplir este contrato.
  */
 export interface IUserRepository {
-    /**
-     * Crea un nuevo usuario en la base de datos.
-     * @param user - Entidad User con los datos a insertar
-     * @returns El usuario creado con su ID asignado
-     */
-    create(user: User): Promise<User>
-
+    // queries
     /**
      * Busca un usuario por su ID.
      * @param id - ID del usuario
@@ -35,12 +30,20 @@ export interface IUserRepository {
      */
     findByEmail(email: string): Promise<User | null>
 
+    // commands
+    /**
+     * Crea un nuevo usuario en la base de datos.
+     * @param user - Entidad User con los datos a insertar
+     * @returns El usuario creado con su ID asignado
+     */
+    create(user: UserReqDTO, sessionUserId: number): Promise<User>
+
     /**
      * Actualiza un usuario existente.
      * @param user - Entidad User con los datos actualizados
      * @returns El usuario actualizado
      */
-    update(user: User): Promise<User>
+    update(user: User, sessionUserId: number): Promise<User>
 
     /**
      * Elimina un usuario (soft delete).

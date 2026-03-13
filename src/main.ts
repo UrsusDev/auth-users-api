@@ -11,7 +11,9 @@ import { AppError } from '@shared/AppError'
 import { ResponseDTO } from '@application/dtos/ResponseDTO'
 import { userRoutes } from '@presentation/userRoutes'
 import { userController } from './container'
-import { closeDb } from '@infrastructure/mysql/MysqlConnection'
+import { EmailAccountRoutes } from '@presentation/EmailAccountRoutes'
+import { emailAccountController } from './container'
+import { closeDb } from '@infrastructure/mysql/mysqlConnection'
 import { join } from 'path'
 
 const fastify = Fastify({
@@ -64,6 +66,10 @@ const start = async () => {
     await fastify.register(async (instance) => {
         await userRoutes(instance, userController)
     }, { prefix: '/api/v1' })
+
+    await fastify.register(async (instance) => {
+        await EmailAccountRoutes(instance, emailAccountController)
+    }, { prefix: '/api/v1/email-accounts' })
 
     /**
      * Inicio del servidor

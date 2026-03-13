@@ -17,25 +17,42 @@
  * - UserController recibe los casos de uso
  */
 
-import { MysqlUserRepository } from '@infrastructure/MysqlUserRepository'
-import { BcryptPasswordHasher } from '@infrastructure/BcryptPasswordHasher'
-import { CreateUser } from '@application/user/commands/CreateUser'
-import { UpdateUser } from '@application/user/commands/UpdateUser'
-import { DeleteUser } from '@application/user/commands/DeleteUser'
-import { GetUser } from '@application/user/queries/GetUser'
-import { GetAllUsers } from '@application/user/queries/GetAllUsers'
+import { MysqlUserRepository } from '@infrastructure/mysqlUserRepository'
+import { MysqlEmailAccountRepository } from '@infrastructure/mysqlEmailAccountRepository'
+import { BcryptPasswordHasher } from '@infrastructure/adapters/bcryptPasswordHasher'
+// User
+import { CreateUser } from '@application/User/commands/createUser'
+import { UpdateUser } from '@application/User/commands/updateUser'
+import { DeleteUser } from '@application/User/commands/deleteUser'
+import { GetUser } from '@application/User/queries/getUser'
+import { GetAllUsers } from '@application/User/queries/getAllUsers'
 import { UserController } from '@presentation/controllers/UserController'
+// EmailAccount
+import { CreateEmailAccount } from '@application/EmailAccount/commands/createEmailAccount'
+import { UpdateEmailAccount } from '@application/EmailAccount/commands/updateEmailAccount'
+import { DeleteEmailAccount } from '@application/EmailAccount/commands/deleteEmailAccount'
+import { GetEmailAccountById } from '@application/EmailAccount/queries/getEmailAccountById'
+import { GetEmailAccountFiltered } from '@application/EmailAccount/queries/getEmailAccountFiltered'
+import { EmailAccountController } from '@presentation/controllers/EmailAccountController'
 
 // ─── Infrastructure ───────────────────────────────────────────────────────────
 const userRepository = new MysqlUserRepository()
+const emailAccountRepository = new MysqlEmailAccountRepository()
 const passwordHasher = new BcryptPasswordHasher()
 
-// ─── Use Cases ────────────────────────────────────────────────────────────────
+// ─── User Use Cases ────────────────────────────────────────────────────────────────
 const createUser = new CreateUser(userRepository, passwordHasher)
 const updateUser = new UpdateUser(userRepository, passwordHasher)
 const deleteUser = new DeleteUser(userRepository)
 const getUser = new GetUser(userRepository)
 const getAllUsers = new GetAllUsers(userRepository)
+
+// ─── EmailAccount Use Cases ────────────────────────────────────────────────────────────────
+const createEmailAccount = new CreateEmailAccount(emailAccountRepository)
+const updateEmailAccount = new UpdateEmailAccount(emailAccountRepository, userRepository)
+const deleteEmailAccount = new DeleteEmailAccount(emailAccountRepository)
+const getEmailAccountById = new GetEmailAccountById(emailAccountRepository)
+const getEmailAccountFiltered = new GetEmailAccountFiltered(emailAccountRepository)
 
 // ─── Controllers ──────────────────────────────────────────────────────────────
 export const userController = new UserController(
@@ -44,4 +61,11 @@ export const userController = new UserController(
     deleteUser,
     getUser,
     getAllUsers
+)
+export const emailAccountController = new EmailAccountController(
+    createEmailAccount,
+    updateEmailAccount,
+    deleteEmailAccount,
+    getEmailAccountById,
+    getEmailAccountFiltered
 )

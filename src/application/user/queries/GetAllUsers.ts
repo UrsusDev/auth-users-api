@@ -3,9 +3,9 @@
  * Caso de uso para obtener usuarios con filtros, paginación y ordenamiento.
  */
 
-import { User } from '@domain/entities/User'
-import { IUserRepository } from '@domain/repositories/UserRepository'
-import { UserFiltersDTO } from '@application/dtos/UserFiltersDTO'
+import { User } from '@domain/entities/user'
+import { IUserRepository } from '@domain/repositories/IUserRepository'
+import { UserFiltersDTO } from '@application/dtos/User/UserFiltersDTO'
 
 export class GetAllUsers {
     constructor(private readonly userRepository: IUserRepository) { }

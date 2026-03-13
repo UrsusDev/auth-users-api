@@ -3,19 +3,19 @@
  * Define la forma de los datos para crear o reconstruir un User.
  * Todos los campos son opcionales para permitir actualizaciones parciales.
  */
-export interface UserProps {
+export interface IUserProps {
     /** Identificador único autoincremental de la base de datos */
-    id?: number
+    id?: number | null
     /** Nombre de usuario */
-    user_name?: string
+    user_name?: string | null
     /** Correo electrónico único del usuario */
-    email?: string
+    email?: string | null
     /** Contraseña hasheada del usuario */
-    password?: string
+    password?: string | null
     /** Indica si el usuario está activo. Por defecto: true */
-    is_active?: boolean
+    is_active?: boolean | null
     /** Fecha de registro. Por defecto: fecha actual */
-    registered_at?: Date
+    registered_at?: Date | null
     /** ID del usuario que registró este usuario */
     registered_by?: number | null
     /** Fecha de última actualización */
@@ -30,17 +30,17 @@ export interface UserProps {
  */
 export class User {
     /** Identificador único. Solo lectura, asignado por la base de datos */
-    readonly id?: number
+    readonly id?: number | null
     /** Nombre de usuario */
-    user_name?: string
+    user_name?: string | null
     /** Correo electrónico */
-    email?: string
+    email?: string | null
     /** Contraseña hasheada */
-    password?: string
+    password?: string | null
     /** Estado del usuario */
-    is_active?: boolean
+    is_active?: boolean | null
     /** Fecha de registro. Solo lectura */
-    readonly registered_at?: Date
+    readonly registered_at?: Date | null
     /** ID del creador. Solo lectura */
     readonly registered_by?: number | null
     /** Fecha de última actualización */
@@ -48,7 +48,7 @@ export class User {
     /** ID del último editor */
     updated_by?: number | null
 
-    constructor(props: UserProps) {
+    constructor(props: IUserProps) {
         this.id = props.id
         this.user_name = props.user_name
         this.email = props.email

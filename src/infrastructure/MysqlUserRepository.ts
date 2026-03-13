@@ -5,7 +5,7 @@
  * Cada operación abre y cierra su propia conexión automáticamente.
  */
 
-import { getDb } from './mysql/MysqlConnection'
+import { getDb } from './mysql/mysqlConnection'
 import {
     findUserByIdQuery,
     findUserByEmailQuery,
@@ -17,9 +17,10 @@ import {
     buildUpdateUserCommand,
     deleteUserCommand
 } from './mysql/user/user.commands'
-import { User } from '@domain/entities/User'
-import { IUserRepository } from '@domain/repositories/UserRepository'
-import { UserFiltersDTO } from '@application/dtos/UserFiltersDTO'
+import { User } from '@domain/entities/user'
+import { IUserRepository } from '@domain/repositories/IUserRepository'
+import { UserFiltersDTO } from '@application/dtos/User/UserFiltersDTO'
+import { UserReqDTO } from '@application/dtos/User/UserReqDTO'
 
 export class MysqlUserRepository implements IUserRepository {
 
@@ -28,9 +29,9 @@ export class MysqlUserRepository implements IUserRepository {
      * @param user - Entidad User con los datos a insertar
      * @returns El usuario creado con su ID asignado
      */
-    async create(user: User): Promise<User> {
+    async create(user: UserReqDTO, sessionUserId: number): Promise<User> {
         const [result]: any = await getDb().execute(insertUserCommand, [
-            user.user_name, user.email, user.password, user.is_active, user.registered_by
+            user.user_name, user.email, user.password, user.is_active, sessionUserId
         ] as any[])
         return new User({ ...user, id: result.insertId })
     }
@@ -84,15 +85,8 @@ export class MysqlUserRepository implements IUserRepository {
      * @param user - Entidad User con los datos actualizados
      * @returns El usuario actualizado
      */
-    async update(user: User): Promise<User> {
-        const { query, params } = buildUpdateUserCommand({
-            id: user.id!,
-            user_name: user.user_name,
-            email: user.email,
-            password: user.password,
-            is_active: user.is_active,
-            updated_by: user.updated_by
-        })
+    async update(user: UserReqDTO, sessionUserId: number): Promise<User> {
+        const { query, params } = buildUpdateUserCommand(user, sessionUserId)
         await getDb().execute(query, params)
         return await this.findById(user.id!) || user
     }

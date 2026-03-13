@@ -12,7 +12,7 @@
  */
 
 import { FastifyRequest, FastifyReply } from 'fastify'
-import { MysqlSessionRepository } from '@infrastructure/MysqlSessionRepository'
+import { MysqlSessionRepository } from '@infrastructure/mysqlSessionRepository'
 import { ResponseDTO } from '@application/dtos/ResponseDTO'
 
 const sessionRepository = new MysqlSessionRepository()

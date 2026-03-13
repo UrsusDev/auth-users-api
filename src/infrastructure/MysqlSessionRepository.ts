@@ -4,10 +4,10 @@
  * Verifica si un token es válido contra la base de datos.
  */
 
-import { getDb } from './mysql/MysqlConnection'
+import { getDb } from './mysql/mysqlConnection'
 import { findSessionByTokenQuery } from './mysql/session/session.queries'
-import { Session } from '@domain/entities/Session'
-import { ISessionRepository } from '@domain/repositories/SessionRepository'
+import { Session } from '@domain/entities/session'
+import { ISessionRepository } from '@domain/repositories/ISessionRepository'
 
 export class MysqlSessionRepository implements ISessionRepository {
 

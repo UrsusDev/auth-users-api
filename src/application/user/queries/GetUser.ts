@@ -3,8 +3,8 @@
  * Caso de uso para obtener un usuario por su ID.
  */
 
-import { User } from '@domain/entities/User'
-import { IUserRepository } from '@domain/repositories/UserRepository'
+import { User } from '@domain/entities/user'
+import { IUserRepository } from '@domain/repositories/IUserRepository'
 import { AppError } from '@shared/AppError'
 
 export class GetUser {

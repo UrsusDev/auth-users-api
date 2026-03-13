@@ -3,7 +3,7 @@
  * Consultas SQL de lectura (SELECT) para la tabla auth_users.
  */
 
-import { UserFiltersDTO } from '@application/dtos/UserFiltersDTO.js'
+import { UserFiltersDTO } from '@application/dtos/User/UserFiltersDTO.js'
 
 /** Busca un usuario por su ID */
 export const findUserByIdQuery = `
